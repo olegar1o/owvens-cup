@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owven’s Cup • CS2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101215;color:#f5f5f2;font:15px system-ui}main{max-width:1080px;margin:auto;padding:30px 5%}header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #34383e;padding-bottom:24px}strong,h1,h2{font-family:Arial,sans-serif;letter-spacing:-.04em}strong{font-size:23px;font-style:italic}b,em,.score{color:#bcf855}em{font-style:normal}h1{font-size:clamp(34px,6vw,56px);margin:6px 0 14px}h2{margin:8px 0}small,label,th{font-size:12px;font-weight:600;color:#adb4be}small,th{text-transform:uppercase;letter-spacing:.09em}button,input,select{font:inherit;color:inherit;background:#22262c;border:1px solid #393e47;border-radius:7px;padding:11px}button,summary{cursor:pointer;font-weight:600}button:hover,select:hover{border-color:#bcf855}.primary{background:#bcf855;color:#141811;border-color:transparent}.hero{margin:38px 0 20px}.panel,details{background:#191c21;border:1px solid #30353c;border-radius:12px;margin:16px 0;padding:20px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:15px 10px;border-bottom:1px solid #30353c}td:nth-child(2),th:nth-child(2),td:first-child,th:first-child{text-align:left}tbody tr:last-child td{border:0}.score{font-weight:800;font-size:19px}p{color:#b5bec9;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}input{display:block;width:100%;margin-top:6px;color:white;color-scheme:dark}#demo{color:#f8c66d} [hidden]{display:none!important}#history button{padding:5px 9px}footer{margin-top:24px}
+</style>
+<main>
+<header><strong><em>///</em> OWVEN’S CUP</strong><div class="row"><small>CS2</small><select id="mode" aria-label="Dados"><option value="real">Campeonato</option><option value="demo">Demonstração</option></select></div></header>
+<div class="row hero"><div><small>Premier • Solo ou em grupo</small><h1>Ranking mensal</h1></div><div class="row"><input style="width:auto;margin:0" type="month" id="month" aria-label="Mês"></div></div>
+<p id="demo" hidden>Dados fictícios. Volte para Campeonato para registrar resultados reais.</p>
+
+<div class="panel"><div class="row"><h2 id="lead"></h2><small id="count"></small></div>
+<div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th>Jogos</th><th>Rounds</th><th>K / D / A</th><th>ADR</th><th>Rating</th></tr></thead><tbody id="ranking"></tbody></table></div>
+<p id="hint"></p></div>
+<details><summary>Como funciona o rating?</summary>
+<p>O rating da Owven’s Cup usa os totais do mês divididos pelos rounds jogados. O ADR mensal é a média dos ADRs ponderada pelos rounds. Assim, cada round tem o mesmo peso.</p>
+<p><b>Rating = 100 × [0,35 × (abates/round ÷ 0,70) + 0,30 × (ADR ÷ 75) + 0,20 × (sobrevivência ÷ 0,30) + 0,15 × (assistências/round ÷ 0,20)]</b></p>
+<p>Sobrevivência = 1 − mortes/round. Com 14 abates, 14 mortes, 4 assistências e 75 ADR em 20 rounds, o rating é 100. Esses valores são referências propostas para o grupo. A escala permite passar de 100.</p>
+<p>Toda partida Premier conta, mesmo solo. Com 5 partidas no mês, o jogador entra na disputa pelo título. Antes disso, aparece como provisório. Empates no rating com duas casas dividem a posição. A classificação final é a do encerramento do mês.</p></details>
+<details><summary>Histórico do mês</summary><div class="scroll"><table><thead><tr><th>Data</th><th>Partida</th><th>Jogador</th><th>Rounds</th><th>K / D / A</th><th>ADR</th></tr></thead><tbody id="history"></tbody></table></div></details>
+<footer><small>Premier • Todas as partidas, inclusive solo • 1 inscrito</small></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),key='owvensCup.v1',today=new Date(),iso=new Date(+today-today.getTimezoneOffset()*60000).toISOString().slice(0,10)
+$('month').value=iso.slice(0,7)
+let rows=[]
+const demo=()=>$('mode').value==='demo', norm=s=>s.trim().toLowerCase(),id=r=>JSON.stringify([r.date,norm(r.match),norm(r.player)])
+function sample(m){return ['Nox','Lua','Kira','Bolt','Vini','Fox'].flatMap((player,i)=>Array.from({length:i===5?3:6},(_,j)=>({player,date:m+'-0'+(j+1),match:'Mix-'+(j+1),rounds:20,kills:18-i+j%3,deaths:12+i,assists:3+i%3,adr:92-5*i+j})))}
+function rank(data){
+ const groups=new Map()
+ for(const r of data){
+ let k=norm(r.player),g=groups.get(k)||{player:r.player,n:0,rounds:0,kills:0,deaths:0,assists:0,damage:0}
+ g.n++;for(let f of ['rounds','kills','deaths','assists'])g[f]+=r[f]
+ g.damage+=r.adr*r.rounds;groups.set(k,g)
+ }
+ return [...groups.values()].map(g=>{
+ const n=g.rounds;g.adr=g.damage/n;g.ok=g.n>=5
+ g.score=+(100*(.35*g.kills/n/.7+.30*g.adr/75+.20*(1-g.deaths/n)/.30+.15*g.assists/n/.20)).toFixed(2)
+ return g}).sort((a,b)=>b.ok-a.ok||b.score-a.score||a.player.localeCompare(b.player))
+}
+function line(target,values){let tr=$(target).insertRow();for(let v of values)tr.insertCell().textContent=v;return tr.lastChild}
+const kda=r=>[r.kills,r.deaths,r.assists].join(' / '),fmt=(x,n)=>x.toFixed(n).replace('.',',')
+function render(){
+ let m=$('month').value||iso.slice(0,7);$('month').value=m
+ const data=demo()?sample(m):rows.filter(r=>r.date.slice(0,7)===m),list=rank(data)
+ for(let f of ['ranking','history'])$(f).replaceChildren()
+ $('demo').hidden=!demo();
+ $('count').textContent=list.length+' jogadores • '+new Set(data.map(r=>JSON.stringify([r.date,norm(r.match)]))).size+' partidas'
+ $('lead').textContent=list[0]?.ok?'Liderança • '+list.filter(g=>g.ok&&g.score===list[0].score).map(g=>g.player).join(', '):'Título em aberto'
+ let pos=0
+ list.forEach((g,i)=>{if(!i||g.score!==list[i-1].score)pos=i+1
+ line('ranking',[g.ok?pos+'º':'Prov.',g.player,g.n,g.rounds,kda(g),fmt(g.adr,1),fmt(g.score,2)]).className='score'})
+ $('hint').textContent=list.length?'Mínimo de 5 partidas para disputar o título.':'Ainda não há resultados neste mês. Selecione Demonstração no topo.'
+ for(let r of data.sort((a,b)=>b.date.localeCompare(a.date))){
+ let cell=line('history',[r.date.split('-').reverse().join('/'),r.match,r.player,r.rounds,kda(r),r.adr])
+ }
+
+}
+$('mode').onchange=$('month').onchange=render;render()</script></html>
