@@ -1,31 +1,32 @@
 <!doctype html>
-<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Owven’s Cup • CS2</title>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owven’s Cup · CS2 Premier</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101215;color:#f5f5f2;font:15px system-ui}main{max-width:1080px;margin:auto;padding:30px 5%}header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #34383e;padding-bottom:24px}strong,h1,h2{font-family:Arial,sans-serif;letter-spacing:-.04em}strong{font-size:23px;font-style:italic}b,em,.score{color:#bcf855}em{font-style:normal}h1{font-size:clamp(34px,6vw,56px);margin:6px 0 14px}h2{margin:8px 0}small,label,th{font-size:12px;font-weight:600;color:#adb4be}small,th{text-transform:uppercase;letter-spacing:.09em}button,input,select{font:inherit;color:inherit;background:#22262c;border:1px solid #393e47;border-radius:7px;padding:11px}button,summary{cursor:pointer;font-weight:600}button:hover,select:hover{border-color:#bcf855}.primary{background:#bcf855;color:#141811;border-color:transparent}.hero{margin:38px 0 20px}.panel,details{background:#191c21;border:1px solid #30353c;border-radius:12px;margin:16px 0;padding:20px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:15px 10px;border-bottom:1px solid #30353c}td:nth-child(2),th:nth-child(2),td:first-child,th:first-child{text-align:left}tbody tr:last-child td{border:0}.score{font-weight:800;font-size:19px}p{color:#b5bec9;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}input{display:block;width:100%;margin-top:6px;color:white;color-scheme:dark}#demo{color:#f8c66d} [hidden]{display:none!important}#history button{padding:5px 9px}footer{margin-top:24px}
+*{box-sizing:border-box}body{margin:0;background:#101114;color:#f6f5f0;font:15px "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;--fire:#ff8641;--line:#303238}main{width:min(1080px,92%);margin:auto}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:23px 0;border-bottom:1px solid var(--line)}strong,h1,h2,h3{margin:0;font-family:Arial,sans-serif;letter-spacing:-.045em}strong{font-size:23px;font-style:italic}i,b,.rating{color:var(--fire)}i{letter-spacing:-2px;margin-right:8px}small,th,label{color:#aeb0bb;text-transform:uppercase;font:bold 11px Arial;letter-spacing:.11em}select,button{background:#202228;color:inherit;font:inherit;border:1px solid #393b42;border-radius:7px;padding:10px 13px;cursor:pointer}button:hover,select:hover,summary:hover{color:var(--fire)}h1{font-size:clamp(30px,5vw,48px)}.top{margin:32px 0 20px}.hero{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at 86% 100%,#74371e,transparent 61%),linear-gradient(110deg,#232429,#261e1c);border:1px solid #584337;border-radius:14px;padding:28px 4%}.hero svg{position:absolute;height:112%;right:2%;top:-6%;z-index:-1}.hero small{color:#ffac74}h2{font-size:clamp(30px,5vw,54px);margin:9px 0 20px;overflow-wrap:anywhere}.stats{display:flex;gap:clamp(14px,4vw,54px)}.stats span{font-size:clamp(19px,3vw,29px);font-weight:700;display:block;margin-top:4px}.stats div:first-child span{color:var(--fire)}.panel,details{background:#191b20;border:1px solid var(--line);border-radius:12px;margin-top:18px;padding:21px}h3{font-size:21px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;margin-top:14px}td,th{text-align:right;padding:14px 11px;border-top:1px solid var(--line)}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}td:nth-child(2){font-weight:600}td:first-child{color:#bcbec8}.rating{font-size:18px;font-weight:bold}.bars{display:flex;gap:5px;align-items:flex-end;height:95px;margin:20px 0 8px;background:linear-gradient(transparent 49%,#45474c 49% 50%,transparent 50%)}.bars button{flex:1;min-width:44px;border:0;background:#575c69;padding:0;border-radius:4px 4px 0 0;position:relative}.bars button.good{background:#ff8641}.bars button:hover,.bars button:focus{outline:2px solid white}.bars span{position:absolute;bottom:4px;left:0;width:100%;color:white;font:bold 12px Arial;text-shadow:0 1px 3px #000}.bars .good span{color:#21150f;text-shadow:none}summary{cursor:pointer;font-weight:600}p,footer{color:#b6b9c3;line-height:1.6}footer{font-size:13px;padding:24px 0 38px}[hidden]{display:none!important}select{max-width:100%}@media(max-width:700px){.hero svg{right:-50px;opacity:.23}.panel{padding:14px}header small{font-size:10px}td,th{padding:12px 8px}.stats{justify-content:space-between}.stats small{font-size:9px}.hero{padding:22px 14px}strong{font-size:20px}.wide{display:none}.bars{gap:3px}}
 </style>
 <main>
-<header><strong><em>///</em> OWVEN’S CUP</strong><div class="row"><small>CS2</small><select id="mode" aria-label="Dados"><option value="real">Campeonato</option><option value="demo">Demonstração</option></select></div></header>
-<div class="row hero"><div><small>Premier • Solo ou em grupo</small><h1>Ranking mensal</h1></div><div class="row"><input style="width:auto;margin:0" type="month" id="month" aria-label="Mês"></div></div>
-<p id="demo" hidden>Dados fictícios. Volte para Campeonato para registrar resultados reais.</p>
-
-<div class="panel"><div class="row"><h2 id="lead"></h2><small id="count"></small></div>
-<div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th>Jogos</th><th>Rounds</th><th>K / D / A</th><th>ADR</th><th>Rating</th></tr></thead><tbody id="ranking"></tbody></table></div>
-<p id="hint"></p></div>
-<details><summary>Como funciona o rating?</summary>
-<p>O rating da Owven’s Cup usa os totais do mês divididos pelos rounds jogados. O ADR mensal é a média dos ADRs ponderada pelos rounds. Assim, cada round tem o mesmo peso.</p>
-<p><b>Rating = 100 × [0,35 × (abates/round ÷ 0,70) + 0,30 × (ADR ÷ 75) + 0,20 × (sobrevivência ÷ 0,30) + 0,15 × (assistências/round ÷ 0,20)]</b></p>
-<p>Sobrevivência = 1 − mortes/round. Com 14 abates, 14 mortes, 4 assistências e 75 ADR em 20 rounds, o rating é 100. Esses valores são referências propostas para o grupo. A escala permite passar de 100.</p>
-<p>Toda partida Premier conta, mesmo solo. Com 5 partidas no mês, o jogador entra na disputa pelo título. Antes disso, aparece como provisório. Empates no rating com duas casas dividem a posição. A classificação final é a do encerramento do mês.</p></details>
-<details><summary>Histórico do mês</summary><div class="scroll"><table><thead><tr><th>Data</th><th>Partida</th><th>Jogador</th><th>Rounds</th><th>K / D / A</th><th>ADR</th></tr></thead><tbody id="history"></tbody></table></div></details>
-<footer><small>Premier • Todas as partidas, inclusive solo • 1 inscrito</small></footer>
+<header><strong><i>///</i> OWVEN’S CUP</strong><small>CS2 &nbsp; / &nbsp; Premier</small></header>
+<div class="row top"><h1>Ranking mensal</h1><select id="month" aria-label="Mês do campeonato"></select></div>
+<section class="hero">
+<svg viewBox="0 0 360 250" aria-hidden="true">
+<defs><linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#fff2bf"/><stop offset=".47" stop-color="#ffac58"/><stop offset="1" stop-color="#e54b11"/></linearGradient><pattern id="lines" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V13" stroke="#ffa354" opacity=".18"/></pattern></defs>
+<path fill="url(#lines)" d="M0 0H360V250H0Z"/>
+<g transform="translate(192 121) rotate(9)"><g stroke="#ff8845" fill="none"><circle r="112" opacity=".35"/><circle r="98" stroke-dasharray="2 7"/><path d="M-138 0H138M0-135V135" opacity=".35"/></g>
+<path d="M-45-51H-78Q-78 8-30 8M45-51H78Q78 8 30 8" fill="none" stroke="url(#gold)" stroke-width="10"/>
+<path d="M-54-68H54L43-6Q37 16 9 25V52L40 63V76H-40V63L-9 52V25Q-37 16-43-6Z" fill="url(#gold)"/>
+<path d="M0-68H54L43-6Q37 16 9 25L0 25Z" fill="#bc4014" opacity=".32"/><path fill="#482719" d="M0-51L6-36L23-35L10-24L14-8L0-17L-14-8L-10-24L-23-35L-6-36Z"/></g></svg>
+<small id="status"></small><h2 id="leader"></h2><div class="stats" id="stats"></div></section>
+<section class="panel"><div class="row"><h3>Classificação</h3><small id="count"></small></div><div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th>Jogos</th><th>Rating</th><th>K/D</th><th>ADR</th><th>Rounds</th><th>K / D / A</th></tr></thead><tbody id="ranking"></tbody></table></div></section>
+<section class="panel"><div class="row"><h3>Desempenho por partida</h3><select id="who" aria-label="Jogador"></select></div>
+<div class="scroll"><div id="bars" class="bars"></div></div><small>Rating por jogo &nbsp; · &nbsp; <b>Laranja ≥ 100</b></small>
+<div class="scroll"><table><thead><tr><th>Data</th><th>Mapa</th><th>Rating</th><th>K / D / A</th><th>ADR</th><th>Rounds</th></tr></thead><tbody id="games"></tbody></table></div></section>
+<details><summary>Regras e cálculo do rating</summary><p>Toda partida Premier conta, inclusive solo. Com 5 jogos no mês, o jogador disputa o título. Empates com duas casas decimais dividem a posição. A data segue o horário de Brasília.</p><p>O rating usa abates por round (35%), dano por round (30%), sobrevivência (20%) e assistências por round (15%). Cada round tem o mesmo peso. Sobrevivência é 1 menos as mortes por round.</p><p>100 × (0,35 × abates por round / 0,70 + 0,30 × ADR / 75 + 0,20 × sobrevivência / 0,30 + 0,15 × assistências por round / 0,20). O resultado pode passar de 100.</p></details>
+<footer><span>Owven’s Cup &nbsp; / &nbsp; CS2 Premier</span><span id="last"></span></footer>
 </main>
 <script>
-const $=id=>document.getElementById(id),key='owvensCup.v1',today=new Date(),iso=new Date(+today-today.getTimezoneOffset()*60000).toISOString().slice(0,10)
-$('month').value=iso.slice(0,7)
-let rows=[]
-const demo=()=>$('mode').value==='demo', norm=s=>s.trim().toLowerCase(),id=r=>JSON.stringify([r.date,norm(r.match),norm(r.player)])
-function sample(m){return ['Nox','Lua','Kira','Bolt','Vini','Fox'].flatMap((player,i)=>Array.from({length:i===5?3:6},(_,j)=>({player,date:m+'-0'+(j+1),match:'Mix-'+(j+1),rounds:20,kills:18-i+j%3,deaths:12+i,assists:3+i%3,adr:92-5*i+j})))}
+const rows=[{"date":"2026-12-28","match":"nuke #1","player":"olegar1o","rounds":22,"kills":19,"deaths":15,"assists":2,"adr":83.95454545454545},{"date":"2026-12-28","match":"nuke #2","player":"olegar1o","rounds":16,"kills":16,"deaths":14,"assists":0,"adr":83.4375},{"date":"2026-12-28","match":"ancient #3","player":"olegar1o","rounds":20,"kills":11,"deaths":17,"assists":5,"adr":72.8},{"date":"2026-12-23","match":"mirage #4","player":"olegar1o","rounds":18,"kills":4,"deaths":16,"assists":6,"adr":36.27777777777778},{"date":"2026-12-23","match":"cache #5","player":"olegar1o","rounds":20,"kills":20,"deaths":16,"assists":4,"adr":99.8},{"date":"2026-12-23","match":"ancient #6","player":"olegar1o","rounds":22,"kills":12,"deaths":17,"assists":6,"adr":65.63636363636364}]
+const $=id=>document.getElementById(id),norm=s=>s.trim().toLowerCase()
 function rank(data){
  const groups=new Map()
  for(const r of data){
@@ -38,22 +39,55 @@ function rank(data){
  g.score=+(100*(.35*g.kills/n/.7+.30*g.adr/75+.20*(1-g.deaths/n)/.30+.15*g.assists/n/.20)).toFixed(2)
  return g}).sort((a,b)=>b.ok-a.ok||b.score-a.score||a.player.localeCompare(b.player))
 }
-function line(target,values){let tr=$(target).insertRow();for(let v of values)tr.insertCell().textContent=v;return tr.lastChild}
-const kda=r=>[r.kills,r.deaths,r.assists].join(' / '),fmt=(x,n)=>x.toFixed(n).replace('.',',')
-function render(){
- let m=$('month').value||iso.slice(0,7);$('month').value=m
- const data=demo()?sample(m):rows.filter(r=>r.date.slice(0,7)===m),list=rank(data)
- for(let f of ['ranking','history'])$(f).replaceChildren()
- $('demo').hidden=!demo();
- $('count').textContent=list.length+' jogadores • '+new Set(data.map(r=>JSON.stringify([r.date,norm(r.match)]))).size+' partidas'
- $('lead').textContent=list[0]?.ok?'Liderança • '+list.filter(g=>g.ok&&g.score===list[0].score).map(g=>g.player).join(', '):'Título em aberto'
- let pos=0
- list.forEach((g,i)=>{if(!i||g.score!==list[i-1].score)pos=i+1
- line('ranking',[g.ok?pos+'º':'Prov.',g.player,g.n,g.rounds,kda(g),fmt(g.adr,1),fmt(g.score,2)]).className='score'})
- $('hint').textContent=list.length?'Mínimo de 5 partidas para disputar o título.':'Ainda não há resultados neste mês. Selecione Demonstração no topo.'
- for(let r of data.sort((a,b)=>b.date.localeCompare(a.date))){
- let cell=line('history',[r.date.split('-').reverse().join('/'),r.match,r.player,r.rounds,kda(r),r.adr])
- }
 
+const fmt=x=>x.toFixed(2).replace('.',','),kda=g=>[g.kills,g.deaths,g.assists].join(' / '),date=s=>s.split('-').reverse().join('/')
+function line(id,cells,col){
+ const tr=$(id).insertRow()
+ cells.forEach((v,i)=>{const td=tr.insertCell();td.textContent=v;if(i===col)td.className='rating'})
+ return tr
 }
-$('mode').onchange=$('month').onchange=render;render()</script></html>
+const months=[...new Set(rows.map(r=>r.date.slice(0,7)))].sort().reverse()
+for(const m of months){
+ const txt=new Date(m+'-15T12:00:00Z').toLocaleDateString('pt-BR',{month:'long',year:'numeric'})
+ $('month').add(new Option(txt[0].toUpperCase()+txt.slice(1),m))
+}
+let data=[]
+function render(){
+ data=rows.filter(r=>r.date.startsWith($('month').value)).sort((a,b)=>b.date.localeCompare(a.date))
+ const list=rank(data),g=list[0]
+ if(!g){$('leader').textContent='Aguardando partidas';return}
+ $('status').textContent=g.ok?'Liderança do mês':'Classificação provisória'
+ $('leader').textContent=list.filter(x=>x.ok===g.ok&&x.score===g.score).map(x=>x.player).join(' · ')
+ $('stats').replaceChildren()
+ for(const [k,v] of [['Rating',fmt(g.score)],['Jogos',g.n],['K/D',g.deaths?fmt(g.kills/g.deaths):'—'],['ADR',fmt(g.adr)]]){
+ const box=document.createElement('div'),label=document.createElement('small'),value=document.createElement('span')
+ label.textContent=k;value.textContent=v;box.append(label,value);$('stats').append(box)
+ }
+ $('count').textContent=list.length+(list.length===1?' jogador':' jogadores')+' · '+new Set(data.map(x=>x.match)).size+' partidas'
+ $('last').textContent='Última partida registrada em '+date(data[0].date)
+ $('ranking').replaceChildren();$('who').replaceChildren()
+ let pos=0
+ list.forEach((x,i)=>{
+ if(!i||list[i-1].score!==x.score)pos=i+1
+ line('ranking',[x.ok?pos+'º':'Prov.',x.player,x.n,fmt(x.score),x.deaths?fmt(x.kills/x.deaths):'—',fmt(x.adr),x.rounds,kda(x)],3)
+ $('who').add(new Option(x.player,x.player))
+ })
+ historyTable()
+}
+function historyTable(){
+ $('games').replaceChildren();$('bars').replaceChildren()
+ const entries=data.filter(x=>x.player===$('who').value).map(x=>({...x,score:rank([x])[0].score}))
+ const max=Math.max(200,...entries.map(x=>x.score))
+ for(const x of entries){
+ const map=x.match.split(' #')[0].replace(/^./,c=>c.toUpperCase())
+ const tr=line('games',[date(x.date).slice(0,5),map,fmt(x.score),kda(x),fmt(x.adr),x.rounds],2)
+ const bar=document.createElement('button'),num=document.createElement('span')
+ num.textContent=fmt(x.score);bar.append(num);bar.title=map+' · '+date(x.date)+' · '+fmt(x.score)
+ bar.setAttribute('aria-label',bar.title);bar.style.height=Math.max(24,100*x.score/max)+'%'
+ if(x.score>=100)bar.className='good'
+ bar.onclick=()=>{tr.scrollIntoView({block:'nearest'});tr.animate([{background:'#90411c'},{background:'transparent'}],1500)}
+ $('bars').append(bar)
+ }
+}
+$('month').onchange=render;$('who').onchange=historyTable;render()
+</script></html>
